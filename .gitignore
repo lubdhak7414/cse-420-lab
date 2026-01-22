@@ -1,5 +1,6 @@
 *.md
 !README.md
+!**/explanation.md
 *.o
 a.exe
 a.out
