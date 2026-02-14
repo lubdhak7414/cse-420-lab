@@ -29,21 +29,24 @@ extern ofstream outlog;
 delim	 [ \t\v\r]
 
 /* write regular expressions for whitespace and newline */
-ws		 
+ws		{delim} 
 
-newline  
+newline  \n
 
 letter_	 [A-Za-z_]
 digit	 [0-9]
 
 /* write regular expressions for id, float and integers */
-id		 
 
+id          {letter_}({letter_}|{digit})*
+int_lit     {digit}+
+float_lit   (({digit}+\.{digit}*)|(\.{digit}+))([eE][+-]?{digit}+)?|({digit}+([eE][+-]?{digit}+))
 
 %%
 
 {ws}		{ /* ignore whitespace */ }
 {newline}	{ /* do necessary bookkeeping (line number tracking etc.) */ }
+            lines++;
 
 {id}       {
                 symbol_info *s = new symbol_info((string)yytext,"ID");
