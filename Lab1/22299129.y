@@ -382,7 +382,7 @@ int main(int argc, char *argv[])
     }
 
     yyin = fopen(argv[1], "r");
-    outlog.open("22299129.txt", ios::trunc);
+    outlog.open("22299129_log.txt", ios::trunc);
 
     if(yyin == NULL)
     {
