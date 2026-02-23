@@ -15,7 +15,6 @@ using namespace std;
 
 void yyerror(char *);
 
-
 string loglist;
 
 extern int lines;
@@ -28,21 +27,33 @@ extern ofstream outlog;
 
 delim	 [ \t\v\r]
 
-/* write regular expressions for whitespace and newline */
-ws		{delim} 
-
+/* whitespace and newline */
+ws		 {delim}
 newline  \n
 
 letter_	 [A-Za-z_]
 digit	 [0-9]
 
-/* write regular expressions for id, float and integers */
+id			{letter_}({letter_}|{digit})*
 
-id          {letter_}({letter_}|{digit})*
-int_lit     {digit}+
-float_lit   (({digit}+\.{digit}*)|(\.{digit}+))([eE][+-]?{digit}+)?|({digit}+([eE][+-]?{digit}+))
 
+
+
+
+/* Floating constants:
+   - 3.14159
+   - 3.14159E-10 or 3.14159e+10
+   - .314159
+   - 314159E10
+*/
+
+
+
+
+float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
 %%
+
+
 
 {ws}        { /* ignore whitespace */ }
 
@@ -142,6 +153,9 @@ float_lit   (({digit}+\.{digit}*)|(\.{digit}+))([eE][+-]?{digit}+)?|({digit}+([e
                 outlog<<loglist;
                 return PRINTF;
             }
+
+
+
 
 
 "++"        {
@@ -331,4 +345,5 @@ float_lit   (({digit}+\.{digit}*)|(\.{digit}+))([eE][+-]?{digit}+)?|({digit}+([e
             }
 
 %%
+
 
