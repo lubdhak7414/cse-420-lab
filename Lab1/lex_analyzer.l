@@ -142,3 +142,193 @@ float_lit   (({digit}+\.{digit}*)|(\.{digit}+))([eE][+-]?{digit}+)?|({digit}+([e
                 outlog<<loglist;
                 return PRINTF;
             }
+
+
+"++"        {
+                symbol_info *s = new symbol_info((string)yytext,"INCOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <INCOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return INCOP;
+            }
+"--"        {
+                symbol_info *s = new symbol_info((string)yytext,"DECOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <INCOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return DECOP;
+            }
+"=="        {
+                symbol_info *s = new symbol_info((string)yytext,"RELOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <RELOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RELOP;
+            }
+"<="        {
+                symbol_info *s = new symbol_info((string)yytext,"RELOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <RELOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RELOP;
+            }
+">="        {
+                symbol_info *s = new symbol_info((string)yytext,"RELOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <RELOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RELOP;
+            }
+"!="        {
+                symbol_info *s = new symbol_info((string)yytext,"RELOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <RELOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RELOP;
+            }
+"&&"        {
+                symbol_info *s = new symbol_info((string)yytext,"LOGICOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <LOGICOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return LOGICOP;
+            }
+"||"        {
+                symbol_info *s = new symbol_info((string)yytext,"LOGICOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <LOGICOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return LOGICOP;
+            }
+
+
+
+
+"+"|"-"	    {
+                symbol_info *s = new symbol_info((string)yytext,"ADDOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <ADDOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return ADDOP;
+		    }
+
+"*"|"/"|"%"     { 
+                symbol_info *s = new symbol_info((string)yytext,"MULOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <MULOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return MULOP;
+            }
+
+"<"|">"     {
+                symbol_info *s = new symbol_info((string)yytext,"RELOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <RELOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RELOP;
+            }
+
+"="         {
+                symbol_info *s = new symbol_info((string)yytext,"ASSIGNOP");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <ASSIGNOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return ASSIGNOP;
+            }
+
+"!"         {
+                symbol_info *s = new symbol_info((string)yytext,"NOT");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <NOT> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return NOT;
+            }
+
+"("         {
+                loglist="Line no "+to_string(lines)+": Token <LPAREN> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return LPAREN;
+            }
+")"         {
+                loglist="Line no "+to_string(lines)+": Token <RPAREN> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RPAREN;
+            }
+"{"         {
+                loglist="Line no "+to_string(lines)+": Token <LCURL> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return LCURL;
+            }
+"}"         {
+                loglist="Line no "+to_string(lines)+": Token <RCURL> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RCURL;
+            }
+"["         {
+                loglist="Line no "+to_string(lines)+": Token <LTHIRD> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return LTHIRD;
+            }
+"]"         {
+                loglist="Line no "+to_string(lines)+": Token <RTHIRD> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return RTHIRD;
+            }
+","         { 
+                loglist="Line no "+to_string(lines)+": Token <COMMA> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;               
+                return COMMA;
+            }
+":"         {
+                loglist="Line no "+to_string(lines)+": Token <COLON> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return COLON;
+            }
+";"         {
+                loglist="Line no "+to_string(lines)+": Token <SEMICOLON> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return SEMICOLON;
+            }
+
+
+
+
+{float}     {
+				symbol_info *s = new symbol_info((string)yytext,"CONST_FLOAT");
+				yylval = (YYSTYPE)s;
+				loglist="Line no "+to_string(lines)+": Token <CONST_FLOAT> Lexeme "+yytext+" found"+"\n"+"\n";
+				outlog<<loglist;
+				return CONST_FLOAT;
+}
+
+
+
+{digit}+    {
+                symbol_info *s = new symbol_info((string)yytext,"CONST_INT");
+                yylval = (YYSTYPE)s;
+                loglist="Line no "+to_string(lines)+": Token <CONST_INT> Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                return CONST_INT;
+            }
+
+
+{id}		{
+				symbol_info *s = new symbol_info((string)yytext,"ID");
+				yylval = (YYSTYPE)s;
+				loglist="Line no "+to_string(lines)+": Token <ID> Lexeme "+yytext+" found"+"\n"+"\n";
+				outlog<<loglist;
+				return ID;
+			}
+
+
+
+
+.           {
+                
+                loglist="Line no "+to_string(lines)+": Unknown token Lexeme "+yytext+" found"+"\n"+"\n";
+                outlog<<loglist;
+                /* skip; do not return token */
+            }
+
+%%
+
