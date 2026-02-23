@@ -20,7 +20,7 @@ void yyerror(char *msg);
 
 %token ID CONST_INT CONST_FLOAT
 %token IF ELSE FOR WHILE DO BREAK CONTINUE
-%token INT CHAR FLOAT DOUBLE VOID RETURN SWITCH CASE DEFAULT GOTO PRINTF
+%token INT CHAR FLOAT DOUBLE VOID RETURN SWITCH CASE DEFAULT GOTO PRINTLN
 %token ADDOP MULOP INCOP DECOP RELOP ASSIGNOP LOGICOP NOT
 %token LPAREN RPAREN LCURL RCURL LTHIRD RTHIRD COMMA COLON SEMICOLON
 %token ERROR
@@ -208,9 +208,9 @@ statement
         outlog << "At line no: " << lines << " statement : WHILE LPAREN expression RPAREN statement" << endl << endl;
         $$ = new symbol_info("while(" + $3->getname() + ")\n" + $5->getname(), "stmnt");
     }
-    | PRINTF LPAREN ID RPAREN SEMICOLON
+    | PRINTLN LPAREN ID RPAREN SEMICOLON
     {
-        outlog << "At line no: " << lines << " statement : PRINTF LPAREN ID RPAREN SEMICOLON" << endl << endl;
+        outlog << "At line no: " << lines << " statement : PRINTLN LPAREN ID RPAREN SEMICOLON" << endl << endl;
         $$ = new symbol_info("printf(" + $3->getname() + ");", "stmnt");
     }
     | RETURN expression SEMICOLON
@@ -382,7 +382,7 @@ int main(int argc, char *argv[])
     }
 
     yyin = fopen(argv[1], "r");
-    outlog.open("my_log.txt", ios::trunc);
+    outlog.open("22299129.txt", ios::trunc);
 
     if(yyin == NULL)
     {
