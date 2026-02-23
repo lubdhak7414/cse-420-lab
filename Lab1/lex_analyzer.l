@@ -33,24 +33,15 @@ newline  \n
 
 letter_	 [A-Za-z_]
 digit	 [0-9]
-
 id			{letter_}({letter_}|{digit})*
-
-
-/* Floating constants:
-   - 3.14159
-   - 3.14159E-10 or 3.14159e+10
-   - .314159
-   - 314159E10
-*/
-
-
 float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
 
 
+
+
+
+
 %%
-
-
 
 {ws}        { /* ignore whitespace */ }
 
