@@ -34,7 +34,10 @@ newline  \n
 letter_	 [A-Za-z_]
 digit	 [0-9]
 id			{letter_}({letter_}|{digit})*
-float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
+
+/* 3.14159, 3.14159E-10, .314159 and 314159E10 */
+/* decimal -> exponent optional, integer exponent required */
+float		(({digit}+\.{digit}*|\.{digit}+)([Ee][+-]?{digit}+)?)|({digit}+[Ee][+-]?{digit}+)
 
 
 
