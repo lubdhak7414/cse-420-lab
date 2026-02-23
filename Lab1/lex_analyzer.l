@@ -37,9 +37,6 @@ digit	 [0-9]
 id			{letter_}({letter_}|{digit})*
 
 
-
-
-
 /* Floating constants:
    - 3.14159
    - 3.14159E-10 or 3.14159e+10
@@ -48,9 +45,9 @@ id			{letter_}({letter_}|{digit})*
 */
 
 
-
-
 float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
+
+
 %%
 
 
@@ -149,9 +146,9 @@ float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
                 return GOTO;
             }
 "printf"    {
-                loglist="Line no "+to_string(lines)+": Token <PRINTF> Lexeme "+yytext+" found"+"\n"+"\n";
+                loglist="Line no "+to_string(lines)+": Token <PRINTLN> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
-                return PRINTF;
+                return PRINTLN;
             }
 
 
@@ -168,7 +165,7 @@ float		{digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
 "--"        {
                 symbol_info *s = new symbol_info((string)yytext,"DECOP");
                 yylval = (YYSTYPE)s;
-                loglist="Line no "+to_string(lines)+": Token <INCOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                loglist="Line no "+to_string(lines)+": Token <DECOP> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
                 return DECOP;
             }
