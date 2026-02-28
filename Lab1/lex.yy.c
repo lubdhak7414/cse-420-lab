@@ -445,9 +445,9 @@ static char *yy_last_accepting_cpos;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "lex_analyzer.l"
+#line 1 "22299129.l"
 #define INITIAL 0
-#line 4 "lex_analyzer.l"
+#line 4 "22299129.l"
 #include<bits/stdc++.h>
 
 #include"symbol_info.h"
@@ -462,7 +462,6 @@ using namespace std;
 
 void yyerror(char *);
 
-
 string loglist;
 
 extern int lines;
@@ -470,8 +469,9 @@ extern int lines;
 extern ofstream outlog;
 
 /* Regular Definitions */
-/* write regular expressions for whitespace and newline */
-/* write regular expressions for id, float and integers */
+/* whitespace and newline */
+/* 3.14159, 3.14159E-10, .314159 and 314159E10 */
+/* decimal -> exponent optional, integer exponent required */
 #line 476 "lex.yy.c"
 
 /* Macros after this point can all be overridden by user definitions in
@@ -623,7 +623,7 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 45 "lex_analyzer.l"
+#line 47 "22299129.l"
 
 
 #line 630 "lex.yy.c"
@@ -711,12 +711,12 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 47 "lex_analyzer.l"
+#line 49 "22299129.l"
 { /* ignore whitespace */ }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 50 "lex_analyzer.l"
+#line 52 "22299129.l"
 {
                 lines++;
                 
@@ -724,7 +724,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 55 "lex_analyzer.l"
+#line 57 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <IF> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -733,7 +733,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 60 "lex_analyzer.l"
+#line 62 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <ELSE> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -742,7 +742,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 65 "lex_analyzer.l"
+#line 67 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <FOR> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -751,7 +751,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 70 "lex_analyzer.l"
+#line 72 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <WHILE> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -760,7 +760,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 75 "lex_analyzer.l"
+#line 77 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <DO> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -769,7 +769,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 80 "lex_analyzer.l"
+#line 82 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <BREAK> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -778,7 +778,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 85 "lex_analyzer.l"
+#line 87 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <INT> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -787,7 +787,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 90 "lex_analyzer.l"
+#line 92 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <CHAR> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -796,7 +796,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 95 "lex_analyzer.l"
+#line 97 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <FLOAT> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -805,7 +805,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 100 "lex_analyzer.l"
+#line 102 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <DOUBLE> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -814,7 +814,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 105 "lex_analyzer.l"
+#line 107 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <VOID> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -823,7 +823,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 110 "lex_analyzer.l"
+#line 112 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <RETURN> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -832,7 +832,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 115 "lex_analyzer.l"
+#line 117 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <SWITCH> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -841,7 +841,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 120 "lex_analyzer.l"
+#line 122 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <CASE> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -850,7 +850,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 125 "lex_analyzer.l"
+#line 127 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <DEFAULT> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -859,7 +859,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 130 "lex_analyzer.l"
+#line 132 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <CONTINUE> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -868,7 +868,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 135 "lex_analyzer.l"
+#line 137 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <GOTO> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -877,16 +877,16 @@ YY_RULE_SETUP
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 140 "lex_analyzer.l"
+#line 142 "22299129.l"
 {
-                loglist="Line no "+to_string(lines)+": Token <PRINTF> Lexeme "+yytext+" found"+"\n"+"\n";
+                loglist="Line no "+to_string(lines)+": Token <PRINTLN> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
-                return PRINTF;
+                return PRINTLN;
             }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 147 "lex_analyzer.l"
+#line 152 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"INCOP");
                 yylval = (YYSTYPE)s;
@@ -897,18 +897,18 @@ YY_RULE_SETUP
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 154 "lex_analyzer.l"
+#line 159 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"DECOP");
                 yylval = (YYSTYPE)s;
-                loglist="Line no "+to_string(lines)+": Token <INCOP> Lexeme "+yytext+" found"+"\n"+"\n";
+                loglist="Line no "+to_string(lines)+": Token <DECOP> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
                 return DECOP;
             }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 161 "lex_analyzer.l"
+#line 166 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"RELOP");
                 yylval = (YYSTYPE)s;
@@ -919,7 +919,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 168 "lex_analyzer.l"
+#line 173 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"RELOP");
                 yylval = (YYSTYPE)s;
@@ -930,7 +930,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 175 "lex_analyzer.l"
+#line 180 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"RELOP");
                 yylval = (YYSTYPE)s;
@@ -941,7 +941,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 182 "lex_analyzer.l"
+#line 187 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"RELOP");
                 yylval = (YYSTYPE)s;
@@ -952,7 +952,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 189 "lex_analyzer.l"
+#line 194 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"LOGICOP");
                 yylval = (YYSTYPE)s;
@@ -963,7 +963,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 196 "lex_analyzer.l"
+#line 201 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"LOGICOP");
                 yylval = (YYSTYPE)s;
@@ -974,7 +974,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 207 "lex_analyzer.l"
+#line 212 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"ADDOP");
                 yylval = (YYSTYPE)s;
@@ -985,7 +985,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 215 "lex_analyzer.l"
+#line 220 "22299129.l"
 { 
                 symbol_info *s = new symbol_info((string)yytext,"MULOP");
                 yylval = (YYSTYPE)s;
@@ -996,7 +996,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 223 "lex_analyzer.l"
+#line 228 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"RELOP");
                 yylval = (YYSTYPE)s;
@@ -1007,7 +1007,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 231 "lex_analyzer.l"
+#line 236 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"ASSIGNOP");
                 yylval = (YYSTYPE)s;
@@ -1018,7 +1018,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 239 "lex_analyzer.l"
+#line 244 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"NOT");
                 yylval = (YYSTYPE)s;
@@ -1029,7 +1029,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 247 "lex_analyzer.l"
+#line 252 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <LPAREN> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1038,7 +1038,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 252 "lex_analyzer.l"
+#line 257 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <RPAREN> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1047,7 +1047,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 257 "lex_analyzer.l"
+#line 262 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <LCURL> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1056,7 +1056,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 262 "lex_analyzer.l"
+#line 267 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <RCURL> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1065,7 +1065,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 267 "lex_analyzer.l"
+#line 272 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <LTHIRD> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1074,7 +1074,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 272 "lex_analyzer.l"
+#line 277 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <RTHIRD> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1083,7 +1083,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 277 "lex_analyzer.l"
+#line 282 "22299129.l"
 { 
                 loglist="Line no "+to_string(lines)+": Token <COMMA> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;               
@@ -1092,7 +1092,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 282 "lex_analyzer.l"
+#line 287 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <COLON> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1101,7 +1101,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 287 "lex_analyzer.l"
+#line 292 "22299129.l"
 {
                 loglist="Line no "+to_string(lines)+": Token <SEMICOLON> Lexeme "+yytext+" found"+"\n"+"\n";
                 outlog<<loglist;
@@ -1110,7 +1110,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 296 "lex_analyzer.l"
+#line 301 "22299129.l"
 {
 				symbol_info *s = new symbol_info((string)yytext,"CONST_FLOAT");
 				yylval = (YYSTYPE)s;
@@ -1121,7 +1121,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 306 "lex_analyzer.l"
+#line 311 "22299129.l"
 {
                 symbol_info *s = new symbol_info((string)yytext,"CONST_INT");
                 yylval = (YYSTYPE)s;
@@ -1132,7 +1132,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 315 "lex_analyzer.l"
+#line 320 "22299129.l"
 {
 				symbol_info *s = new symbol_info((string)yytext,"ID");
 				yylval = (YYSTYPE)s;
@@ -1143,7 +1143,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 326 "lex_analyzer.l"
+#line 331 "22299129.l"
 {
                 
                 loglist="Line no "+to_string(lines)+": Unknown token Lexeme "+yytext+" found"+"\n"+"\n";
@@ -1153,7 +1153,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 333 "lex_analyzer.l"
+#line 338 "22299129.l"
 ECHO;
 	YY_BREAK
 #line 1160 "lex.yy.c"
@@ -2042,6 +2042,7 @@ int main()
 	return 0;
 	}
 #endif
-#line 333 "lex_analyzer.l"
+#line 338 "22299129.l"
+
 
 
