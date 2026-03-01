@@ -25,6 +25,7 @@ void yyerror(char *msg);
 %token LPAREN RPAREN LCURL RCURL LTHIRD RTHIRD COMMA COLON SEMICOLON
 %token ERROR
 
+// nicher egula dewa bhul hoise
 %nonassoc LOWER_THAN_ELSE
 %nonassoc ELSE
 %left LOGICOP
