@@ -22,13 +22,13 @@ Grammar
     4 unit: var_declaration
     5     | func_definition
 
-    6 @1: /* empty */
+    6 $@1: /* empty */
 
-    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN @1 compound_statement
+    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN $@1 compound_statement
 
-    8 @2: /* empty */
+    8 $@2: /* empty */
 
-    9 func_definition: type_specifier ID LPAREN RPAREN @2 compound_statement
+    9 func_definition: type_specifier ID LPAREN RPAREN $@2 compound_statement
 
    10 parameter_list: parameter_list COMMA type_specifier ID
    11               | parameter_list COMMA type_specifier
@@ -160,9 +160,9 @@ unit (43)
     on left: 4 5, on right: 2 3
 func_definition (44)
     on left: 7 9, on right: 5 28
-@1 (45)
+$@1 (45)
     on left: 6, on right: 7
-@2 (46)
+$@2 (46)
     on left: 8, on right: 9
 parameter_list (47)
     on left: 10 11 12 13, on right: 7 10 11
@@ -289,8 +289,8 @@ State 8
 
 State 9
 
-    7 func_definition: type_specifier . ID LPAREN parameter_list RPAREN @1 compound_statement
-    9                | type_specifier . ID LPAREN RPAREN @2 compound_statement
+    7 func_definition: type_specifier . ID LPAREN parameter_list RPAREN $@1 compound_statement
+    9                | type_specifier . ID LPAREN RPAREN $@2 compound_statement
    17 var_declaration: type_specifier . declaration_list SEMICOLON
 
     ID  shift, and go to state 12
@@ -314,8 +314,8 @@ State 11
 
 State 12
 
-    7 func_definition: type_specifier ID . LPAREN parameter_list RPAREN @1 compound_statement
-    9                | type_specifier ID . LPAREN RPAREN @2 compound_statement
+    7 func_definition: type_specifier ID . LPAREN parameter_list RPAREN $@1 compound_statement
+    9                | type_specifier ID . LPAREN RPAREN $@2 compound_statement
    23 declaration_list: ID .
    24                 | ID . LTHIRD CONST_INT RTHIRD
 
@@ -337,8 +337,8 @@ State 13
 
 State 14
 
-    7 func_definition: type_specifier ID LPAREN . parameter_list RPAREN @1 compound_statement
-    9                | type_specifier ID LPAREN . RPAREN @2 compound_statement
+    7 func_definition: type_specifier ID LPAREN . parameter_list RPAREN $@1 compound_statement
+    9                | type_specifier ID LPAREN . RPAREN $@2 compound_statement
 
     INT     shift, and go to state 1
     FLOAT   shift, and go to state 2
@@ -373,16 +373,16 @@ State 17
 
 State 18
 
-    9 func_definition: type_specifier ID LPAREN RPAREN . @2 compound_statement
+    9 func_definition: type_specifier ID LPAREN RPAREN . $@2 compound_statement
 
-    $default  reduce using rule 8 (@2)
+    $default  reduce using rule 8 ($@2)
 
-    @2  go to state 23
+    $@2  go to state 23
 
 
 State 19
 
-    7 func_definition: type_specifier ID LPAREN parameter_list . RPAREN @1 compound_statement
+    7 func_definition: type_specifier ID LPAREN parameter_list . RPAREN $@1 compound_statement
    10 parameter_list: parameter_list . COMMA type_specifier ID
    11               | parameter_list . COMMA type_specifier
 
@@ -419,7 +419,7 @@ State 22
 
 State 23
 
-    9 func_definition: type_specifier ID LPAREN RPAREN @2 . compound_statement
+    9 func_definition: type_specifier ID LPAREN RPAREN $@2 . compound_statement
 
     LCURL  shift, and go to state 29
 
@@ -428,11 +428,11 @@ State 23
 
 State 24
 
-    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN . @1 compound_statement
+    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN . $@1 compound_statement
 
-    $default  reduce using rule 6 (@1)
+    $default  reduce using rule 6 ($@1)
 
-    @1  go to state 31
+    $@1  go to state 31
 
 
 State 25
@@ -482,14 +482,14 @@ State 29
 
 State 30
 
-    9 func_definition: type_specifier ID LPAREN RPAREN @2 compound_statement .
+    9 func_definition: type_specifier ID LPAREN RPAREN $@2 compound_statement .
 
     $default  reduce using rule 9 (func_definition)
 
 
 State 31
 
-    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN @1 . compound_statement
+    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN $@1 . compound_statement
 
     LCURL  shift, and go to state 29
 
@@ -560,7 +560,7 @@ State 35
 
 State 36
 
-    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN @1 compound_statement .
+    7 func_definition: type_specifier ID LPAREN parameter_list RPAREN $@1 compound_statement .
 
     $default  reduce using rule 7 (func_definition)
 

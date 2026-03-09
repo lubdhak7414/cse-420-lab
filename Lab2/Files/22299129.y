@@ -97,9 +97,9 @@ func_definition : type_specifier ID LPAREN parameter_list RPAREN
 		compound_statement
 		{	
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement "<<endl<<endl;
-			outlog<<$1->get_name()<<" "<<$2->get_name()<<"("+$4->get_name()+")\n"<<$6->get_name()<<endl<<endl;
+			outlog<<$1->get_name()<<" "<<$2->get_name()<<"("+$4->get_name()+")\n"<<$7->get_name()<<endl<<endl;
 			
-			$$ = new symbol_info($1->get_name()+" "+$2->get_name()+"("+$4->get_name()+")\n"+$6->get_name(),"func_def");	
+			$$ = new symbol_info($1->get_name()+" "+$2->get_name()+"("+$4->get_name()+")\n"+$7->get_name(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
@@ -116,9 +116,9 @@ func_definition : type_specifier ID LPAREN parameter_list RPAREN
 		{
 			
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN RPAREN compound_statement "<<endl<<endl;
-			outlog<<$1->get_name()<<" "<<$2->get_name()<<"()\n"<<$5->get_name()<<endl<<endl;
+			outlog<<$1->get_name()<<" "<<$2->get_name()<<"()\n"<<$6->get_name()<<endl<<endl;
 			
-			$$ = new symbol_info($1->get_name()+" "+$2->get_name()+"()\n"+$5->get_name(),"func_def");	
+			$$ = new symbol_info($1->get_name()+" "+$2->get_name()+"()\n"+$6->get_name(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
@@ -256,6 +256,8 @@ declaration_list : declaration_list COMMA ID
  		  	outlog<<"At line no: "<<lines<<" declaration_list : declaration_list COMMA ID "<<endl<<endl;
  		  	outlog<<$1->get_name()+","<<$3->get_name()<<endl<<endl;
 
+			$$ = new symbol_info($1->get_name()+","+$3->get_name(),"dec_list");
+
             // you may need to store the variable names to insert them in symbol table here or later
 			symbol_info *var = new symbol_info($3->get_name(),"var");
 			table->insert(var);
@@ -265,6 +267,8 @@ declaration_list : declaration_list COMMA ID
  		  {
  		  	outlog<<"At line no: "<<lines<<" declaration_list : declaration_list COMMA ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
  		  	outlog<<$1->get_name()+","<<$3->get_name()<<"["<<$5->get_name()<<"]"<<endl<<endl;
+
+			$$ = new symbol_info($1->get_name()+","+$3->get_name()+"["+$5->get_name()+"]","dec_list");
 
             // you may need to store the variable names to insert them in symbol table here or later
             symbol_info *arr = new symbol_info($3->get_name(),"array");
@@ -278,6 +282,8 @@ declaration_list : declaration_list COMMA ID
  		  	outlog<<"At line no: "<<lines<<" declaration_list : ID "<<endl<<endl;
 			outlog<<$1->get_name()<<endl<<endl;
 
+			$$ = new symbol_info($1->get_name(),"dec_list");
+
             // you may need to store the variable names to insert them in symbol table here or later
 			symbol_info *var = new symbol_info($1->get_name(),"var");
 			table->insert(var);
@@ -287,6 +293,8 @@ declaration_list : declaration_list COMMA ID
  		  {
  		  	outlog<<"At line no: "<<lines<<" declaration_list : ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
 			outlog<<$1->get_name()<<"["<<$3->get_name()<<"]"<<endl<<endl;
+
+			$$ = new symbol_info($1->get_name()+"["+$3->get_name()+"]","dec_list");
 
             // you may need to store the variable names to insert them in symbol table here or later
             symbol_info *arr = new symbol_info($1->get_name(),"array");

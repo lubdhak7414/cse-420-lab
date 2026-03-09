@@ -116,17 +116,23 @@ Scopetable with ID 2 removed
 At line no: 3 func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement 
 
 int func(int a,float b)
-float
+{
+return a+b;
+}
 
 At line no: 3 unit : func_definition 
 
 int func(int a,float b)
-float
+{
+return a+b;
+}
 
 At line no: 3 program : unit 
 
 int func(int a,float b)
-float
+{
+return a+b;
+}
 
 At line no: 5 type_specifier : VOID 
 
@@ -148,23 +154,23 @@ a,b
 
 At line no: 6 declaration_list : declaration_list COMMA ID 
 
-a,c
+a,b,c
 
 At line no: 6 declaration_list : declaration_list COMMA ID 
 
-a,i
+a,b,c,i
 
 At line no: 6 var_declaration : type_specifier declaration_list SEMICOLON 
 
-int a;
+int a,b,c,i;
 
 At line no: 6 statement : var_declaration 
 
-int a;
+int a,b,c,i;
 
 At line no: 6 statements : statement 
 
-int a;
+int a,b,c,i;
 
 At line no: 7 type_specifier : INT 
 
@@ -180,20 +186,20 @@ e,f[10]
 
 At line no: 7 declaration_list : declaration_list COMMA ID LTHIRD CONST_INT RTHIRD 
 
-e,g[11]
+e,f[10],g[11]
 
 At line no: 7 var_declaration : type_specifier declaration_list SEMICOLON 
 
-int e;
+int e,f[10],g[11];
 
 At line no: 7 statement : var_declaration 
 
-int e;
+int e,f[10],g[11];
 
 At line no: 7 statements : statements statement 
 
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 
 At line no: 8 variable : ID 
 
@@ -237,8 +243,8 @@ a=1;
 
 At line no: 8 statements : statements statement 
 
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 a=1;
 
 At line no: 9 variable : ID 
@@ -283,8 +289,8 @@ b=2;
 
 At line no: 9 statements : statements statement 
 
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 a=1;
 b=2;
 
@@ -398,8 +404,8 @@ c=func(a,b);
 
 At line no: 10 statements : statements statement 
 
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 a=1;
 b=2;
 c=func(a,b);
@@ -422,8 +428,8 @@ float d;
 
 At line no: 12 statements : statements statement 
 
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 a=1;
 b=2;
 c=func(a,b);
@@ -432,8 +438,8 @@ float d;
 At line no: 13 compound_statement : LCURL statements RCURL 
 
 {
-int a;
-int e;
+int a,b,c,i;
+int e,f[10],g[11];
 a=1;
 b=2;
 c=func(a,b);
@@ -507,19 +513,42 @@ Scopetable with ID 3 removed
 At line no: 13 func_definition : type_specifier ID LPAREN RPAREN compound_statement 
 
 void main()
-float
+{
+int a,b,c,i;
+int e,f[10],g[11];
+a=1;
+b=2;
+c=func(a,b);
+float d;
+}
 
 At line no: 13 unit : func_definition 
 
 void main()
-float
+{
+int a,b,c,i;
+int e,f[10],g[11];
+a=1;
+b=2;
+c=func(a,b);
+float d;
+}
 
 At line no: 13 program : program unit 
 
 int func(int a,float b)
-float
+{
+return a+b;
+}
 void main()
-float
+{
+int a,b,c,i;
+int e,f[10],g[11];
+a=1;
+b=2;
+c=func(a,b);
+float d;
+}
 
 At line no: 13 start : program 
 

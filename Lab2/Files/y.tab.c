@@ -564,11 +564,11 @@ static const yytype_uint16 yyrline[] =
 {
        0,    45,    45,    55,    62,    71,    78,    88,    87,   109,
      108,   129,   142,   152,   164,   177,   176,   202,   214,   231,
-     238,   245,   254,   264,   276,   286,   300,   307,   316,   323,
-     331,   338,   345,   352,   359,   366,   373,   380,   389,   396,
-     405,   413,   422,   429,   438,   445,   454,   461,   470,   478,
-     487,   495,   505,   512,   519,   528,   535,   542,   549,   556,
-     563,   570,   579,   587,   595,   602
+     238,   245,   254,   266,   280,   292,   308,   315,   324,   331,
+     339,   346,   353,   360,   367,   374,   381,   388,   397,   404,
+     413,   421,   430,   437,   446,   453,   462,   469,   478,   486,
+     495,   503,   513,   520,   527,   536,   543,   550,   557,   564,
+     571,   578,   587,   595,   603,   610
 };
 #endif
 
@@ -583,7 +583,7 @@ static const char *const yytname[] =
   "DECOP", "RELOP", "ASSIGNOP", "LOGICOP", "NOT", "LPAREN", "RPAREN",
   "LCURL", "RCURL", "LTHIRD", "RTHIRD", "COMMA", "SEMICOLON", "CONST_INT",
   "CONST_FLOAT", "ID", "LOWER_THAN_ELSE", "$accept", "start", "program",
-  "unit", "func_definition", "@1", "@2", "parameter_list",
+  "unit", "func_definition", "$@1", "$@2", "parameter_list",
   "compound_statement", "$@3", "var_declaration", "type_specifier",
   "declaration_list", "statements", "statement", "expression_statement",
   "variable", "expression", "logic_expression", "rel_expression",
@@ -1618,9 +1618,9 @@ yyreduce:
 #line 98 "22299129.y"
     {	
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement "<<endl<<endl;
-			outlog<<(yyvsp[(1) - (7)])->get_name()<<" "<<(yyvsp[(2) - (7)])->get_name()<<"("+(yyvsp[(4) - (7)])->get_name()+")\n"<<(yyvsp[(6) - (7)])->get_name()<<endl<<endl;
+			outlog<<(yyvsp[(1) - (7)])->get_name()<<" "<<(yyvsp[(2) - (7)])->get_name()<<"("+(yyvsp[(4) - (7)])->get_name()+")\n"<<(yyvsp[(7) - (7)])->get_name()<<endl<<endl;
 			
-			(yyval) = new symbol_info((yyvsp[(1) - (7)])->get_name()+" "+(yyvsp[(2) - (7)])->get_name()+"("+(yyvsp[(4) - (7)])->get_name()+")\n"+(yyvsp[(6) - (7)])->get_name(),"func_def");	
+			(yyval) = new symbol_info((yyvsp[(1) - (7)])->get_name()+" "+(yyvsp[(2) - (7)])->get_name()+"("+(yyvsp[(4) - (7)])->get_name()+")\n"+(yyvsp[(7) - (7)])->get_name(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
@@ -1645,9 +1645,9 @@ yyreduce:
     {
 			
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN RPAREN compound_statement "<<endl<<endl;
-			outlog<<(yyvsp[(1) - (6)])->get_name()<<" "<<(yyvsp[(2) - (6)])->get_name()<<"()\n"<<(yyvsp[(5) - (6)])->get_name()<<endl<<endl;
+			outlog<<(yyvsp[(1) - (6)])->get_name()<<" "<<(yyvsp[(2) - (6)])->get_name()<<"()\n"<<(yyvsp[(6) - (6)])->get_name()<<endl<<endl;
 			
-			(yyval) = new symbol_info((yyvsp[(1) - (6)])->get_name()+" "+(yyvsp[(2) - (6)])->get_name()+"()\n"+(yyvsp[(5) - (6)])->get_name(),"func_def");	
+			(yyval) = new symbol_info((yyvsp[(1) - (6)])->get_name()+" "+(yyvsp[(2) - (6)])->get_name()+"()\n"+(yyvsp[(6) - (6)])->get_name(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
@@ -1823,6 +1823,8 @@ yyreduce:
  		  	outlog<<"At line no: "<<lines<<" declaration_list : declaration_list COMMA ID "<<endl<<endl;
  		  	outlog<<(yyvsp[(1) - (3)])->get_name()+","<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
 
+			(yyval) = new symbol_info((yyvsp[(1) - (3)])->get_name()+","+(yyvsp[(3) - (3)])->get_name(),"dec_list");
+
             // you may need to store the variable names to insert them in symbol table here or later
 			symbol_info *var = new symbol_info((yyvsp[(3) - (3)])->get_name(),"var");
 			table->insert(var);
@@ -1832,10 +1834,12 @@ yyreduce:
 
   case 23:
 /* Line 1792 of yacc.c  */
-#line 265 "22299129.y"
+#line 267 "22299129.y"
     {
  		  	outlog<<"At line no: "<<lines<<" declaration_list : declaration_list COMMA ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
  		  	outlog<<(yyvsp[(1) - (6)])->get_name()+","<<(yyvsp[(3) - (6)])->get_name()<<"["<<(yyvsp[(5) - (6)])->get_name()<<"]"<<endl<<endl;
+
+			(yyval) = new symbol_info((yyvsp[(1) - (6)])->get_name()+","+(yyvsp[(3) - (6)])->get_name()+"["+(yyvsp[(5) - (6)])->get_name()+"]","dec_list");
 
             // you may need to store the variable names to insert them in symbol table here or later
             symbol_info *arr = new symbol_info((yyvsp[(3) - (6)])->get_name(),"array");
@@ -1848,10 +1852,12 @@ yyreduce:
 
   case 24:
 /* Line 1792 of yacc.c  */
-#line 277 "22299129.y"
+#line 281 "22299129.y"
     {
  		  	outlog<<"At line no: "<<lines<<" declaration_list : ID "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
+
+			(yyval) = new symbol_info((yyvsp[(1) - (1)])->get_name(),"dec_list");
 
             // you may need to store the variable names to insert them in symbol table here or later
 			symbol_info *var = new symbol_info((yyvsp[(1) - (1)])->get_name(),"var");
@@ -1862,10 +1868,12 @@ yyreduce:
 
   case 25:
 /* Line 1792 of yacc.c  */
-#line 287 "22299129.y"
+#line 293 "22299129.y"
     {
  		  	outlog<<"At line no: "<<lines<<" declaration_list : ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (4)])->get_name()<<"["<<(yyvsp[(3) - (4)])->get_name()<<"]"<<endl<<endl;
+
+			(yyval) = new symbol_info((yyvsp[(1) - (4)])->get_name()+"["+(yyvsp[(3) - (4)])->get_name()+"]","dec_list");
 
             // you may need to store the variable names to insert them in symbol table here or later
             symbol_info *arr = new symbol_info((yyvsp[(1) - (4)])->get_name(),"array");
@@ -1877,7 +1885,7 @@ yyreduce:
 
   case 26:
 /* Line 1792 of yacc.c  */
-#line 301 "22299129.y"
+#line 309 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statements : statement "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -1888,7 +1896,7 @@ yyreduce:
 
   case 27:
 /* Line 1792 of yacc.c  */
-#line 308 "22299129.y"
+#line 316 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statements : statements statement "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (2)])->get_name()<<"\n"<<(yyvsp[(2) - (2)])->get_name()<<endl<<endl;
@@ -1899,7 +1907,7 @@ yyreduce:
 
   case 28:
 /* Line 1792 of yacc.c  */
-#line 317 "22299129.y"
+#line 325 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : var_declaration "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -1910,7 +1918,7 @@ yyreduce:
 
   case 29:
 /* Line 1792 of yacc.c  */
-#line 324 "22299129.y"
+#line 332 "22299129.y"
     {
 	  		outlog<<"At line no: "<<lines<<" statement : func_definition "<<endl<<endl;
             outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -1922,7 +1930,7 @@ yyreduce:
 
   case 30:
 /* Line 1792 of yacc.c  */
-#line 332 "22299129.y"
+#line 340 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : expression_statement "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -1933,7 +1941,7 @@ yyreduce:
 
   case 31:
 /* Line 1792 of yacc.c  */
-#line 339 "22299129.y"
+#line 347 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : compound_statement "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -1944,7 +1952,7 @@ yyreduce:
 
   case 32:
 /* Line 1792 of yacc.c  */
-#line 346 "22299129.y"
+#line 354 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : FOR LPAREN expression_statement expression_statement expression RPAREN statement "<<endl<<endl;
 			outlog<<"for("<<(yyvsp[(3) - (7)])->get_name()<<(yyvsp[(4) - (7)])->get_name()<<(yyvsp[(5) - (7)])->get_name()<<")\n"<<(yyvsp[(7) - (7)])->get_name()<<endl<<endl;
@@ -1955,7 +1963,7 @@ yyreduce:
 
   case 33:
 /* Line 1792 of yacc.c  */
-#line 353 "22299129.y"
+#line 361 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : IF LPAREN expression RPAREN statement "<<endl<<endl;
 			outlog<<"if("<<(yyvsp[(3) - (5)])->get_name()<<")\n"<<(yyvsp[(5) - (5)])->get_name()<<endl<<endl;
@@ -1966,7 +1974,7 @@ yyreduce:
 
   case 34:
 /* Line 1792 of yacc.c  */
-#line 360 "22299129.y"
+#line 368 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : IF LPAREN expression RPAREN statement ELSE statement "<<endl<<endl;
 			outlog<<"if("<<(yyvsp[(3) - (7)])->get_name()<<")\n"<<(yyvsp[(5) - (7)])->get_name()<<"\nelse\n"<<(yyvsp[(7) - (7)])->get_name()<<endl<<endl;
@@ -1977,7 +1985,7 @@ yyreduce:
 
   case 35:
 /* Line 1792 of yacc.c  */
-#line 367 "22299129.y"
+#line 375 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : WHILE LPAREN expression RPAREN statement "<<endl<<endl;
 			outlog<<"while("<<(yyvsp[(3) - (5)])->get_name()<<")\n"<<(yyvsp[(5) - (5)])->get_name()<<endl<<endl;
@@ -1988,7 +1996,7 @@ yyreduce:
 
   case 36:
 /* Line 1792 of yacc.c  */
-#line 374 "22299129.y"
+#line 382 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : PRINTLN LPAREN ID RPAREN SEMICOLON "<<endl<<endl;
 			outlog<<"printf("<<(yyvsp[(3) - (5)])->get_name()<<");"<<endl<<endl; 
@@ -1999,7 +2007,7 @@ yyreduce:
 
   case 37:
 /* Line 1792 of yacc.c  */
-#line 381 "22299129.y"
+#line 389 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" statement : RETURN expression SEMICOLON "<<endl<<endl;
 			outlog<<"return "<<(yyvsp[(2) - (3)])->get_name()<<";"<<endl<<endl;
@@ -2010,7 +2018,7 @@ yyreduce:
 
   case 38:
 /* Line 1792 of yacc.c  */
-#line 390 "22299129.y"
+#line 398 "22299129.y"
     {
 				outlog<<"At line no: "<<lines<<" expression_statement : SEMICOLON "<<endl<<endl;
 				outlog<<";"<<endl<<endl;
@@ -2021,7 +2029,7 @@ yyreduce:
 
   case 39:
 /* Line 1792 of yacc.c  */
-#line 397 "22299129.y"
+#line 405 "22299129.y"
     {
 				outlog<<"At line no: "<<lines<<" expression_statement : expression SEMICOLON "<<endl<<endl;
 				outlog<<(yyvsp[(1) - (2)])->get_name()<<";"<<endl<<endl;
@@ -2032,7 +2040,7 @@ yyreduce:
 
   case 40:
 /* Line 1792 of yacc.c  */
-#line 406 "22299129.y"
+#line 414 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" variable : ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2044,7 +2052,7 @@ yyreduce:
 
   case 41:
 /* Line 1792 of yacc.c  */
-#line 414 "22299129.y"
+#line 422 "22299129.y"
     {
 	 	outlog<<"At line no: "<<lines<<" variable : ID LTHIRD expression RTHIRD "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->get_name()<<"["<<(yyvsp[(3) - (4)])->get_name()<<"]"<<endl<<endl;
@@ -2055,7 +2063,7 @@ yyreduce:
 
   case 42:
 /* Line 1792 of yacc.c  */
-#line 423 "22299129.y"
+#line 431 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" expression : logic_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2066,7 +2074,7 @@ yyreduce:
 
   case 43:
 /* Line 1792 of yacc.c  */
-#line 430 "22299129.y"
+#line 438 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" expression : variable ASSIGNOP logic_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (3)])->get_name()<<"="<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2077,7 +2085,7 @@ yyreduce:
 
   case 44:
 /* Line 1792 of yacc.c  */
-#line 439 "22299129.y"
+#line 447 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" logic_expression : rel_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2088,7 +2096,7 @@ yyreduce:
 
   case 45:
 /* Line 1792 of yacc.c  */
-#line 446 "22299129.y"
+#line 454 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" logic_expression : rel_expression LOGICOP rel_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (3)])->get_name()<<(yyvsp[(2) - (3)])->get_name()<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2099,7 +2107,7 @@ yyreduce:
 
   case 46:
 /* Line 1792 of yacc.c  */
-#line 455 "22299129.y"
+#line 463 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" rel_expression : simple_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2110,7 +2118,7 @@ yyreduce:
 
   case 47:
 /* Line 1792 of yacc.c  */
-#line 462 "22299129.y"
+#line 470 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" rel_expression : simple_expression RELOP simple_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (3)])->get_name()<<(yyvsp[(2) - (3)])->get_name()<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2121,7 +2129,7 @@ yyreduce:
 
   case 48:
 /* Line 1792 of yacc.c  */
-#line 471 "22299129.y"
+#line 479 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" simple_expression : term "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2133,7 +2141,7 @@ yyreduce:
 
   case 49:
 /* Line 1792 of yacc.c  */
-#line 479 "22299129.y"
+#line 487 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" simple_expression : simple_expression ADDOP term "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (3)])->get_name()<<(yyvsp[(2) - (3)])->get_name()<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2144,7 +2152,7 @@ yyreduce:
 
   case 50:
 /* Line 1792 of yacc.c  */
-#line 488 "22299129.y"
+#line 496 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" term : unary_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2156,7 +2164,7 @@ yyreduce:
 
   case 51:
 /* Line 1792 of yacc.c  */
-#line 496 "22299129.y"
+#line 504 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" term : term MULOP unary_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (3)])->get_name()<<(yyvsp[(2) - (3)])->get_name()<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2168,7 +2176,7 @@ yyreduce:
 
   case 52:
 /* Line 1792 of yacc.c  */
-#line 506 "22299129.y"
+#line 514 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" unary_expression : ADDOP unary_expression "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (2)])->get_name()<<(yyvsp[(2) - (2)])->get_name()<<endl<<endl;
@@ -2179,7 +2187,7 @@ yyreduce:
 
   case 53:
 /* Line 1792 of yacc.c  */
-#line 513 "22299129.y"
+#line 521 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" unary_expression : NOT unary_expression "<<endl<<endl;
 			outlog<<"!"<<(yyvsp[(2) - (2)])->get_name()<<endl<<endl;
@@ -2190,7 +2198,7 @@ yyreduce:
 
   case 54:
 /* Line 1792 of yacc.c  */
-#line 520 "22299129.y"
+#line 528 "22299129.y"
     {
 	    	outlog<<"At line no: "<<lines<<" unary_expression : factor "<<endl<<endl;
 			outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2201,7 +2209,7 @@ yyreduce:
 
   case 55:
 /* Line 1792 of yacc.c  */
-#line 529 "22299129.y"
+#line 537 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : variable "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2212,7 +2220,7 @@ yyreduce:
 
   case 56:
 /* Line 1792 of yacc.c  */
-#line 536 "22299129.y"
+#line 544 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : ID LPAREN argument_list RPAREN "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->get_name()<<"("<<(yyvsp[(3) - (4)])->get_name()<<")"<<endl<<endl;
@@ -2223,7 +2231,7 @@ yyreduce:
 
   case 57:
 /* Line 1792 of yacc.c  */
-#line 543 "22299129.y"
+#line 551 "22299129.y"
     {
 	   	outlog<<"At line no: "<<lines<<" factor : LPAREN expression RPAREN "<<endl<<endl;
 		outlog<<"("<<(yyvsp[(2) - (3)])->get_name()<<")"<<endl<<endl;
@@ -2234,7 +2242,7 @@ yyreduce:
 
   case 58:
 /* Line 1792 of yacc.c  */
-#line 550 "22299129.y"
+#line 558 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : CONST_INT "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2245,7 +2253,7 @@ yyreduce:
 
   case 59:
 /* Line 1792 of yacc.c  */
-#line 557 "22299129.y"
+#line 565 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : CONST_FLOAT "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2256,7 +2264,7 @@ yyreduce:
 
   case 60:
 /* Line 1792 of yacc.c  */
-#line 564 "22299129.y"
+#line 572 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : variable INCOP "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->get_name()<<"++"<<endl<<endl;
@@ -2267,7 +2275,7 @@ yyreduce:
 
   case 61:
 /* Line 1792 of yacc.c  */
-#line 571 "22299129.y"
+#line 579 "22299129.y"
     {
 	    outlog<<"At line no: "<<lines<<" factor : variable DECOP "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->get_name()<<"--"<<endl<<endl;
@@ -2278,7 +2286,7 @@ yyreduce:
 
   case 62:
 /* Line 1792 of yacc.c  */
-#line 580 "22299129.y"
+#line 588 "22299129.y"
     {
 					outlog<<"At line no: "<<lines<<" argument_list : arguments "<<endl<<endl;
 					outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2289,7 +2297,7 @@ yyreduce:
 
   case 63:
 /* Line 1792 of yacc.c  */
-#line 587 "22299129.y"
+#line 595 "22299129.y"
     {
 					outlog<<"At line no: "<<lines<<" argument_list :  "<<endl<<endl;
 					outlog<<""<<endl<<endl;
@@ -2300,7 +2308,7 @@ yyreduce:
 
   case 64:
 /* Line 1792 of yacc.c  */
-#line 596 "22299129.y"
+#line 604 "22299129.y"
     {
 				outlog<<"At line no: "<<lines<<" arguments : arguments COMMA logic_expression "<<endl<<endl;
 				outlog<<(yyvsp[(1) - (3)])->get_name()<<","<<(yyvsp[(3) - (3)])->get_name()<<endl<<endl;
@@ -2311,7 +2319,7 @@ yyreduce:
 
   case 65:
 /* Line 1792 of yacc.c  */
-#line 603 "22299129.y"
+#line 611 "22299129.y"
     {
 				outlog<<"At line no: "<<lines<<" arguments : logic_expression "<<endl<<endl;
 				outlog<<(yyvsp[(1) - (1)])->get_name()<<endl<<endl;
@@ -2322,7 +2330,7 @@ yyreduce:
 
 
 /* Line 1792 of yacc.c  */
-#line 2326 "y.tab.c"
+#line 2334 "y.tab.c"
       default: break;
     }
   /* User semantic actions sometimes alter yychar, and that requires
@@ -2554,7 +2562,7 @@ yyreturn:
 
 
 /* Line 2055 of yacc.c  */
-#line 612 "22299129.y"
+#line 620 "22299129.y"
 
 
 int main(int argc, char *argv[])

@@ -38,6 +38,20 @@ public:
             return false;
         }
     };
+    bool remove(symbol_info* symbol){
+        if (current_scope == NULL) {
+            cout << "Error: No active scope to remove symbol " << symbol->get_name() << "." << endl;
+            return false;
+        }
+
+        if (current_scope->delete_from_scope(symbol)){
+            return true;
+        }
+        else{
+            cout << "Error: Symbol " << symbol->get_name() << " not found in the current scope." << endl;
+            return false;
+        }
+    };
     symbol_info* lookup(symbol_info* symbol){
         scope_table *temp = current_scope;
         while (temp != NULL)
