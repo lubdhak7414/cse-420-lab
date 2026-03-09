@@ -18,22 +18,23 @@ public:
         current_scope_id++;
         scope_table *new_scope = new scope_table(bucket_count, current_scope_id,  current_scope);
         current_scope = new_scope;
-        outlog << "ScopeTable with ID " + to_string(current_scope_id) + " created" << endl << endl;
+        outlog << "New ScopeTable with ID " + to_string(current_scope_id) + " created" << endl << endl;
     };
     void exit_scope(ofstream& outlog){
+        int removed_scope_id = current_scope_id;
         if (current_scope != NULL) {
             scope_table *temp = current_scope;
             current_scope = current_scope->get_parent_scope();
             delete temp;
         }
-        outlog << "ScopeTable with ID " + to_string(current_scope_id) + " removed" << endl << endl;
+        outlog << "Scopetable with ID " + to_string(removed_scope_id) + " removed" << endl << endl;
     };
     bool insert(symbol_info* symbol){
         if (current_scope->insert_in_scope(symbol)){
             return true;
         }
         else{
-            cout << "Error: Symbol " << symbol->getname() << " already exists in the current scope." << endl;
+            cout << "Error: Symbol " << symbol->get_name() << " already exists in the current scope." << endl;
             return false;
         }
     };
@@ -48,7 +49,7 @@ public:
             }
             temp = temp->get_parent_scope();
         }
-        cout << "Error: Symbol " << symbol->getname() << " not found in any scope." << endl;
+        cout << "Error: Symbol " << symbol->get_name() << " not found in any scope." << endl;
         return NULL;
     };
     symbol_info* lookup(string name){

@@ -24,7 +24,7 @@ public:
         this->name = name;
         this->type = type;
     }
-    string getname()
+    string get_name()
     {
         return name;
     }

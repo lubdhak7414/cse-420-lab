@@ -59,7 +59,7 @@ of this function should be boolean indicating whether insertion is successful or
 Look up: Search the hash table for a particular symbol. Return a symbol_info pointer. ❏
 Delete: Delete an entry from the scope table. Return true in case of successful deletion
 and false otherwise.
-❏ Print: Print the scope table in the logfile.
+❏ Print: Print the scope table in the 22299129_log.
 You should also write a constructor that takes an integer n as a parameter and allocates n
 buckets for the hash table. You should also write a destructor to deallocate memory.
 
@@ -77,7 +77,7 @@ and false otherwise. This should call the remove function of the current scope_t
 ❏ Look up: Look up a symbol in the symbol_table. At first search in the current
 scope_table then search in its parent scope table and so on. Return a pointer to the
 symbol_info object representing the searched symbol.
-❏ Print Current scope_table: Print the current scope_table to logfile.
+❏ Print Current scope_table: Print the current scope_table to 22299129_log.
 ❏ Print All scope_table: Print all the scope_table(s) currently in the
 symbol_table. 3.2 Syntax Analysis with Symbol Insertions
 We have already done syntax analysis in the 2nd assignment. Now, you have to modify the action

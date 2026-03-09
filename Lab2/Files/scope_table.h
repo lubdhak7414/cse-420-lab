@@ -38,10 +38,10 @@ public:
     };
     symbol_info *lookup_in_scope(symbol_info* symbol);
     bool insert_in_scope(symbol_info* symbol){
-        int index = hash_function(symbol->getname());
+        int index = hash_function(symbol->get_name());
         for (auto it = table[index].begin(); it != table[index].end(); ++it)
         {
-            if ((*it)->getname() == symbol->getname())
+            if ((*it)->get_name() == symbol->get_name())
             {
                 return false; // symbol already exists
             }
@@ -53,7 +53,7 @@ public:
         int index = hash_function(name);
         for (auto it = table[index].begin(); it != table[index].end(); ++it)
         {
-            if ((*it)->getname() == name)
+            if ((*it)->get_name() == name)
             {
                 return *it; // symbol found
             }
@@ -61,10 +61,10 @@ public:
         return NULL; // symbol not found
     };
     bool delete_from_scope(symbol_info* symbol){
-        int index = hash_function(symbol->getname());
+        int index = hash_function(symbol->get_name());
         for (auto it = table[index].begin(); it != table[index].end(); ++it)
         {
-            if ((*it)->getname() == symbol->getname())
+            if ((*it)->get_name() == symbol->get_name())
             {
                 table[index].erase(it);
                 return true; // symbol deleted
@@ -76,19 +76,25 @@ public:
         outlog << "ScopeTable # " + to_string(unique_id) << endl;
         for (int i = 0; i < bucket_count; i++){
             for (auto it = table[i].begin(); it != table[i].end(); ++it){
-                outlog << "Slot " + to_string(i) + " : " << endl << "< " + (*it)->getname() + " : ID >" << endl;
-                outlog << (*it)->get_type() << endl;
+                outlog << to_string(i) << " --> " << endl;
+                outlog << "< " + (*it)->get_name() + " : ID >" << endl;
                 if ((*it)->get_type() == "func_def"){
-                    outlog << "Return Type: " << (*it)->get_return_type() << endl << "Number of Parameters: " << (*it)->get_no_of_parameters() << endl << "Parameter Details: ";
+                    outlog << "Function Definition" << endl;
+                    outlog << "Return Type: " << (*it)->get_return_type() << endl;
+                    outlog << "Number of Parameters: " << (*it)->get_no_of_parameters() << endl;
+                    outlog << "Parameter Details: ";
                     for (int j = 0; j < (*it)->get_no_of_parameters(); j++){
-                        outlog << (*it)->get_parameter_types()[j] + " " + (*it)->get_parameter_names()[j] + ", ";
+                        if (j > 0) outlog << ", ";
+                        outlog << (*it)->get_parameter_types()[j] + " " + (*it)->get_parameter_names()[j];
                     }
                     outlog << endl << endl;
                 }
                 else if ((*it)->get_type() == "var"){
+                    outlog << "Variable" << endl;
                     outlog << "Type: " << (*it)->get_data_type() << endl << endl;
                 }
                 else if ((*it)->get_type() == "array"){
+                    outlog << "Array" << endl;
                     outlog << "Type: " << (*it)->get_data_type() << endl << "Size: " << (*it)->get_array_size() << endl<<endl;
                 }
             }

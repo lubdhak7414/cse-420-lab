@@ -12,5 +12,5 @@ echo 'Generated the scanner object file'
 g++ y.o l.o
 echo 'All ready, running'
 ./a.exe input.c
-echo 'logfile'
+echo '22299129_log'
 # cat log.txt

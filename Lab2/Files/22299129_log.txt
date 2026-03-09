@@ -1,4 +1,4 @@
-ScopeTable with ID 1 created
+New ScopeTable with ID 1 created
 
 At line no: 1 type_specifier : INT 
 
@@ -20,7 +20,7 @@ At line no: 1 parameter_list : parameter_list COMMA type_specifier ID
 
 int a,float b
 
-ScopeTable with ID 2 created
+New ScopeTable with ID 2 created
 
 At line no: 2 variable : ID 
 
@@ -91,27 +91,27 @@ return a+b;
 ################################
 
 ScopeTable # 2
-Slot 7 : 
+7 --> 
 < a : ID >
-var
+Variable
 Type: int
 
-Slot 8 : 
+8 --> 
 < b : ID >
-var
+Variable
 Type: float
 
 ScopeTable # 1
-Slot 8 : 
+8 --> 
 < func : ID >
-func_def
+Function Definition
 Return Type: int
 Number of Parameters: 2
-Parameter Details: int a, float b, 
+Parameter Details: int a, float b
 
 ################################
 
-ScopeTable with ID 2 removed
+Scopetable with ID 2 removed
 
 At line no: 3 func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement 
 
@@ -132,7 +132,7 @@ At line no: 5 type_specifier : VOID
 
 void
 
-ScopeTable with ID 3 created
+New ScopeTable with ID 3 created
 
 At line no: 6 type_specifier : INT 
 
@@ -443,66 +443,66 @@ float d;
 ################################
 
 ScopeTable # 3
-Slot 0 : 
+0 --> 
 < d : ID >
-var
+Variable
 Type: float
 
-Slot 1 : 
+1 --> 
 < e : ID >
-var
+Variable
 Type: int
 
-Slot 2 : 
+2 --> 
 < f : ID >
-array
+Array
 Type: int
 Size: 10
 
-Slot 3 : 
+3 --> 
 < g : ID >
-array
+Array
 Type: int
 Size: 11
 
-Slot 5 : 
+5 --> 
 < i : ID >
-var
+Variable
 Type: int
 
-Slot 7 : 
+7 --> 
 < a : ID >
-var
+Variable
 Type: int
 
-Slot 8 : 
+8 --> 
 < b : ID >
-var
+Variable
 Type: int
 
-Slot 9 : 
+9 --> 
 < c : ID >
-var
+Variable
 Type: int
 
 ScopeTable # 1
-Slot 1 : 
+1 --> 
 < main : ID >
-func_def
+Function Definition
 Return Type: void
 Number of Parameters: 0
 Parameter Details: 
 
-Slot 8 : 
+8 --> 
 < func : ID >
-func_def
+Function Definition
 Return Type: int
 Number of Parameters: 2
-Parameter Details: int a, float b, 
+Parameter Details: int a, float b
 
 ################################
 
-ScopeTable with ID 3 removed
+Scopetable with ID 3 removed
 
 At line no: 13 func_definition : type_specifier ID LPAREN RPAREN compound_statement 
 
@@ -528,19 +528,19 @@ Symbol Table
 ################################
 
 ScopeTable # 1
-Slot 1 : 
+1 --> 
 < main : ID >
-func_def
+Function Definition
 Return Type: void
 Number of Parameters: 0
 Parameter Details: 
 
-Slot 8 : 
+8 --> 
 < func : ID >
-func_def
+Function Definition
 Return Type: int
 Number of Parameters: 2
-Parameter Details: int a, float b, 
+Parameter Details: int a, float b
 
 ################################
 
