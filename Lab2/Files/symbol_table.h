@@ -1,5 +1,4 @@
 #include "scope_table.h"
-#include <vector>
 
 class symbol_table
 {
@@ -9,82 +8,95 @@ private:
     int current_scope_id;
 
 public:
-    symbol_table(int bucket_count);
+    symbol_table(int bucket_count){
+        this->bucket_count = bucket_count;
+        current_scope = NULL;
+        current_scope_id = 0;
+    };
     ~symbol_table();
-    void enter_scope();
-    void exit_scope();
-    bool insert(symbol_info* symbol);
-    symbol_info* lookup(symbol_info* symbol);
-    void print_current_scope(ofstream& outlog);
-    void print_all_scopes(ofstream& outlog);
+    void enter_scope(ofstream& outlog){
+        current_scope_id++;
+        scope_table *new_scope = new scope_table(bucket_count, current_scope_id,  current_scope);
+        current_scope = new_scope;
+        outlog << "ScopeTable with ID " + to_string(current_scope_id) + " created" << endl << endl;
+    };
+    void exit_scope(ofstream& outlog){
+        if (current_scope != NULL) {
+            scope_table *temp = current_scope;
+            current_scope = current_scope->get_parent_scope();
+            delete temp;
+        }
+        outlog << "ScopeTable with ID " + to_string(current_scope_id) + " removed" << endl << endl;
+    };
+    bool insert(symbol_info* symbol){
+        if (current_scope->insert_in_scope(symbol)){
+            return true;
+        }
+        else{
+            cout << "Error: Symbol " << symbol->getname() << " already exists in the current scope." << endl;
+            return false;
+        }
+    };
+    symbol_info* lookup(symbol_info* symbol){
+        scope_table *temp = current_scope;
+        while (temp != NULL)
+        {
+            symbol_info *found_symbol = temp->lookup_in_scope(symbol);
+            if (found_symbol != NULL)
+            {
+                return found_symbol;
+            }
+            temp = temp->get_parent_scope();
+        }
+        cout << "Error: Symbol " << symbol->getname() << " not found in any scope." << endl;
+        return NULL;
+    };
+    symbol_info* lookup(string name){
+        scope_table *temp = current_scope;
+        while (temp != NULL)
+        {
+            symbol_info *found_symbol = temp->lookup_in_scope(name);
+            if (found_symbol != NULL)
+            {
+                return found_symbol;
+            }
+            temp = temp->get_parent_scope();
+        }
+        cout << "Error: Symbol " << name << " not found in any scope." << endl;
+        return NULL;
+    };
+    void print_current_scope(ofstream& outlog){ 
+        if (current_scope != NULL) {
+            current_scope->print_scope_table(outlog);
+        } else {
+            outlog << "No current scope." << endl;
+        }
+    };
+    void print_all_scopes(ofstream& outlog){
+        outlog << "################################" << endl << endl;
+        scope_table *temp = current_scope;
+        while (temp != NULL)
+        {
+            temp->print_scope_table(outlog);
+            temp = temp->get_parent_scope();
+        }
+        outlog << "################################" << endl << endl;
+    };
 
     // you can add more methods if you need 
 };
 
 // complete the methods of symbol_table class
 
-symbol_table::symbol_table(int bucket_count) {
-    this->bucket_count = bucket_count;
-    current_scope = NULL;
-    current_scope_id = 0;
-}
 
-symbol_table::~symbol_table() {
-    while (current_scope) {
-        scope_table *temp = current_scope;
-        current_scope = current_scope->get_parent_scope();
-        delete temp;
-    }
-}
-
-void symbol_table::enter_scope() {
-    current_scope_id++;
-    scope_table *new_scope = new scope_table(bucket_count, current_scope_id, current_scope);
-    current_scope = new_scope;
-}
-
-void symbol_table::exit_scope() {
-    if (current_scope) {
-        scope_table *temp = current_scope;
-        current_scope = current_scope->get_parent_scope();
-        delete temp;
-    }
-}
-
-bool symbol_table::insert(symbol_info* symbol) {
-    if (current_scope) {
-        return current_scope->insert_in_scope(symbol);
-    }
-    return false;
-}
-
-symbol_info* symbol_table::lookup(symbol_info* symbol) {
-    scope_table *temp = current_scope;
-    while (temp) {
-        symbol_info *res = temp->lookup_in_scope(symbol);
-        if (res) return res;
-        temp = temp->get_parent_scope();
-    }
-    return NULL;
-}
-
-void symbol_table::print_current_scope(ofstream& outlog) {
-    if (current_scope) {
-        current_scope->print_scope_table(outlog);
-    }
-}
-
-void symbol_table::print_all_scopes(ofstream& outlog) {
-    outlog << "################################" << endl << endl;
-    vector<scope_table*> scopes;
-    scope_table *temp = current_scope;
-    while (temp) {
-        scopes.push_back(temp);
-        temp = temp->get_parent_scope();
-    }
-    // Print from global to current
-    for (int i = scopes.size() - 1; i >= 0; i--) {
-        scopes[i]->print_scope_table(outlog);
-    }
-    outlog << "################################" << endl << endl;
-}
+// void symbol_table::print_all_scopes(ofstream& outlog)
+// {
+//     outlog<<"################################"<<endl<<endl;
+//     scope_table *temp = current_scope;
+//     while (temp != NULL)
+//     {
+//         temp->print_scope_table(outlog);
+//         temp = temp->get_parent_scope();
+//     }
+//     outlog<<"################################"<<endl<<endl;
+// }
