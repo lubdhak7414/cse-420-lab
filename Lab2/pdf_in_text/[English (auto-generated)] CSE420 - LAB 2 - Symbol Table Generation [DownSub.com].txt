@@ -1,0 +1,273 @@
+in the previous assignment we developed
+a syntax analyzer for a subset of the C
+language in this assignment we will
+construct a simple table simple tables
+are data structures that are used by
+compilers to hold information about
+Source program constructs the
+information is collected incrementally
+by the analysis phase of a compiler and
+used by the synthesis phase to generate
+the target code interest in the symbol
+table contain information about an
+identifier such as its character string
+its type its position storage and any
+other relevant information symbol tables
+typically need to support multiple
+decorations of the same identifier
+within a
+program simple table helps in keeping
+track of identifiers it is essential for
+semantic analysis it is used for eror
+detection for generation and
+optimization each symbol for example
+variable function Etc is represented as
+an entry in the symbol table each entry
+can hold name of the symbol typee of the
+symbol scope information address or
+location Etc in this code if you look at
+line one you will notice the Declaration
+of an integer variable X for standard
+variables we intend to to record both
+the variables data type and the line
+number similarly in line two another
+variable Y is declared with the same
+data type character and we store the
+variables data type along with the line
+number now let's decide about which
+structure will be good for implementing
+a simple table a hash table is often
+used to efficiently store and retri
+symbol hashing allows for constant time
+lookups by using a hash function on the
+symbol name so now we have come to know
+that we are going to use hash table for
+implementing the symbol
+table for that we need to design a hash
+function for identifying the index
+number where we will get the
+information let's say I have a hash
+function where I am taking the ask
+values of the characters which are
+present on the leg adding the values and
+then moding the summation value with the
+bucket size here bucket size means the
+length of your hash
+table now let's use the hash function to
+identify the index where I will store
+the information of X the ask value of x
+is
+120 now if we m 120 with 8 as our hash
+table length was 8 we get that in index
+zero the information of X will be stored
+as X is a normal variable we are going
+to store only the data type and the line
+number for it in the symbol
+table for the second line we got another
+identifier Y and now we'll have to store
+information in the Syle table for this
+identifier just like we did previously
+we are going to find out the index
+number using the hash table and we'll
+store the data type and line number on
+that
+index now there will be different scopes
+on your quote the term scope by itself
+refers to a portion of a program that is
+the scope of one or more
+declaration Scopes are important because
+the same identifier can be declared for
+different purposes in different parts of
+a program common names like I and X
+often have multiple uses so for
+different Scopes there will be different
+hash tables the previous scope table
+will become the parent of the new scope
+table before initializing the YY purse
+method you need to create the scope
+table for the initial scope for that we
+are creating a symble table object s
+TBL which manages scopes and identifiers
+and enter scope functions creates a new
+scope table in the symbol table and
+passing outlock as the argument to lock
+this
+action now you have to design the inter
+scope function on the symbol table
+header file which will receive the
+Outlook as the parameter from the yak
+file now if we go back to our Yak file
+there are three part Parts in your re
+file in the definition section you have
+to create the symbol table where all the
+scope tables will be
+located after that you will have to
+declare other necessary variables here
+to store necessary information such as
+current variable type variable list
+function name return type function
+parameters type parameters name etc for
+example I have declared for list and
+param list
+here also you may need to reinitialize
+variables if you find an error for
+example I have reinitialized bar list
+and parameter list
+here then comes the second part of your
+re file which is the rules and actions
+part here you will have the you will
+have to store information in the symbol
+table delete information from the symbol
+table table print information of the
+symbol tables and store necessary
+information on the variables which you
+have declared for your convenience and
+then using those you will store
+information in the Syle table also to
+mention that when you are storing normal
+variable information store the variable
+name and data type for storing the array
+variable store the variable name data
+type and and array size lastly for
+function names store the function name
+return type number of parameters and
+types of each parameter now remember to
+find out where the parameters and the
+types are handled in the
+grammar now let's see what we will have
+to do in the rules and actions section
+you will have to print matching grammar
+rules and corresponding segments of
+source code as a previous assignment and
+total number of lines at the end of the
+loog
+file additionally print the ID of the
+new scope table when you are entering a
+new
+scope print which scope tables is being
+removed from the symbol table when you
+are exiting a
+scope when you exit a scope print all
+the scope table currently present on
+your symbol table to print the symbol
+table you need to print the scope tables
+in the order they should appear in the
+scope step for each bucket bring the
+symbols and relevant informations of the
+symbols for example here you have
+reached the start state it says to print
+all the scope table information of your
+symbol
+table now you have three other files to
+edit beside the yak file let's first
+talk about the sybol info file as I have
+previously mentioned that you have to
+store different information for
+different kinds of
+identifiers for example whether it is a
+function or array or variable then the
+return type or the data type of the
+symbol Etc you will need to pass that
+information or edit that information
+from your re file which is right along
+with the declaring NE Neary attributes
+you will have to write get and set
+method for day two as their access
+modifiers are
+private next on your symbol table header
+file you will implement the list of
+scope tables the class should have a
+pointer of scope table type which
+indicate the current scope table this
+class should contain the following
+functionality the first one is designing
+the Constructor of the
+cloud secondly the interent scope method
+here you will have to create a new scope
+table and make it the current one also
+make the previous current table as its
+parent scope
+table now if we discuss in details about
+how to design this method you have to go
+through these features firstly you will
+have to set the length of your scope
+table for example I have set the length
+to 10 also remember that all the table
+should have an unique
+ID now for creating a new scope table
+you will have to create an object of
+scope table class and pass the full
+bucket size unique number and the parent
+table
+information so now the new table will
+become the current scope table and the
+previous current scope table will become
+the parent of the new table lastly you
+will have to print the message that a
+new symbol table has been
+created likewise you have to design
+other methods and the destructor as well
+for the exit scope method you have to
+remove the current scope table from the
+symbol table and print that which it
+scope table has been removed also there
+is an insert method you have to insert a
+simple in the current scope table return
+true for successful insertion and false
+otherwise this should call the insert
+function of the current scope
+table next there is a lookup method for
+searching look up a symbol in the Syle
+table first search in the current scope
+table then search in its parent scope
+table and so on return a pointer to the
+symbol table symbol INF object
+representing the search symbol lastly
+the print current scope table method
+will print the current scope table to
+log file and the print all scope table
+method will print all the scope tables
+which is currently in the symbol
+table the last remaining file is the
+scope table header file this class
+implements a hash table or you can say
+scope table you will need to design a
+hash function the hash function will
+determine the corresponding bucket no
+the symbol inut object will go
+to the hash function would be any
+suitable hash function to your choice
+the hash function will take the name of
+the symbol AS input don't forget to keep
+the hash value in the range of the
+bucket
+side you will also need an pointer of
+scope table type op object named parent
+scope as a member variable so that you
+can maintain a list of scope tables in
+the simple table also give each table a
+unique ID you also need to design these
+methods of the scope table class the
+insert method will insert into the
+simple table if already not
+inserted return type of this function
+should be fan indicating whether
+insertion is successful or not lookup
+method will search the hash table for a
+particular symbol and will return a
+symbol info poter the delete method will
+delete an entry from the scope table
+return through in case of successful
+division or false
+otherwise lastly the print method will
+print the scope table in the loog file
+you should also write a Constructor that
+takes an integer n and a parameter and
+allocates in buckets for the has table
+you should also write a Destructor to
+delate deallocate the
+memory finally after completing the yak
+file symbol info file symbol table file
+and scope table file run the script file
+remember to keep all the files in the
+same folder when running thank you
