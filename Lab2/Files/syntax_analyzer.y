@@ -1,6 +1,7 @@
 %{
 
 #include "symbol_table.h"
+#include <utility>
 
 #define YYSTYPE symbol_info*
 
@@ -12,6 +13,8 @@ extern YYSTYPE yylval;
 // create your symbol table here.
 // You can store the pointer to your symbol table in a global variable
 // or you can create an object
+symbol_table *stbl = new symbol_table(10); // bucket size 10 as example
+stbl->enter_scope(); // initial global scope
 
 int lines = 1;
 
@@ -19,12 +22,31 @@ ofstream outlog;
 
 // you may declare other necessary variables here to store necessary info
 // such as current variable type, variable list, function name, return type, function parameter types, parameters names etc.
+string current_var_type = "";
+vector<pair<string, int>> var_list;
+string func_name = "";
+string func_return_type = "";
+vector<string> param_types;
+vector<string> param_names;
+vector<string> func_param_types;
+bool in_function = false;
+string current_var_type = "";
+vector<string> var_list;
+string func_name = "";
+string func_return_type = "";
+vector<string> param_types;
+vector<string> param_names;
 
 void yyerror(char *s)
 {
 	outlog<<"At line "<<lines<<" "<<s<<endl<<endl;
 
     // you may need to reinitialize variables if you find an error
+    var_list.clear();
+    param_types.clear();
+    param_names.clear();
+    func_param_types.clear();
+    in_function = false;
 }
 
 %}
@@ -42,6 +64,8 @@ start : program
 		outlog<<"Symbol Table"<<endl<<endl;
 		
 		// Print your whole symbol table here
+		stbl->print_all_scopes(outlog);
+		outlog << "Total lines: " << lines << endl;
 	}
 	;
 
@@ -77,28 +101,40 @@ unit : var_declaration
 	 }
      ;
 
-func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement
+func_definition : type_specifier ID LPAREN parameter_list RPAREN { func_return_type = $1->getname(); func_name = $2->getname(); in_function = true; } compound_statement
 		{	
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN parameter_list RPAREN compound_statement "<<endl<<endl;
-			outlog<<$1->getname()<<" "<<$2->getname()<<"("+$4->getname()+")\n"<<$6->getname()<<endl<<endl;
+			outlog<<$1->getname()<<" "<<$2->getname()<<"("+$4->getname()+")\n"<<$7->getname()<<endl<<endl;
 			
-			$$ = new symbol_info($1->getname()+" "+$2->getname()+"("+$4->getname()+")\n"+$6->getname(),"func_def");	
+			$$ = new symbol_info($1->getname()+" "+$2->getname()<<"("+$4->getname()+")\n"+$7->getname(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
             // However, note that the scope of the function and the scope of the compound statement are different.
+			symbol_info *func_si = new symbol_info(func_name, "function");
+			func_si->set_return_type(func_return_type);
+			func_si->set_parameter_types(func_param_types);
+			func_si->set_no_of_parameters(func_param_types.size());
+			stbl->insert(func_si);
+			func_param_types.clear();
 		}
-		| type_specifier ID LPAREN RPAREN compound_statement
+		| type_specifier ID LPAREN RPAREN { func_return_type = $1->getname(); func_name = $2->getname(); in_function = true; } compound_statement
 		{
 			
 			outlog<<"At line no: "<<lines<<" func_definition : type_specifier ID LPAREN RPAREN compound_statement "<<endl<<endl;
-			outlog<<$1->getname()<<" "<<$2->getname()<<"()\n"<<$5->getname()<<endl<<endl;
+			outlog<<$1->getname()<<" "<<$2->getname()<<"()\n"<<$6->getname()<<endl<<endl;
 			
-			$$ = new symbol_info($1->getname()+" "+$2->getname()+"()\n"+$5->getname(),"func_def");	
+			$$ = new symbol_info($1->getname()+" "+$2->getname()+"()\n"+$6->getname(),"func_def");	
 			
 			// The function definition is complete.
             // You can now insert necessary information about the function into the symbol table
             // However, note that the scope of the function and the scope of the compound statement are different.
+			symbol_info *func_si = new symbol_info(func_name, "function");
+			func_si->set_return_type(func_return_type);
+			func_si->set_parameter_types(func_param_types);
+			func_si->set_no_of_parameters(func_param_types.size());
+			stbl->insert(func_si);
+			func_param_types.clear();
 		}
  		;
 
@@ -111,6 +147,9 @@ parameter_list : parameter_list COMMA type_specifier ID
 			
             // store the necessary information about the function parameters
             // They will be needed when you want to enter the function into the symbol table
+			param_types.push_back($3->getname());
+			param_names.push_back($4->getname());
+			func_param_types.push_back($3->getname());
 		}
 		| parameter_list COMMA type_specifier
 		{
@@ -121,6 +160,9 @@ parameter_list : parameter_list COMMA type_specifier ID
 			
             // store the necessary information about the function parameters
             // They will be needed when you want to enter the function into the symbol table
+			param_types.push_back($3->getname());
+			param_names.push_back("");
+			func_param_types.push_back($3->getname());
 		}
  		| type_specifier ID
  		{
@@ -131,6 +173,9 @@ parameter_list : parameter_list COMMA type_specifier ID
 			
             // store the necessary information about the function parameters
             // They will be needed when you want to enter the function into the symbol table
+			param_types.push_back($1->getname());
+			param_names.push_back($2->getname());
+			func_param_types.push_back($1->getname());
 		}
 		| type_specifier
 		{
@@ -141,21 +186,27 @@ parameter_list : parameter_list COMMA type_specifier ID
 			
             // store the necessary information about the function parameters
             // They will be needed when you want to enter the function into the symbol table
+			param_types.push_back($1->getname());
+			param_names.push_back("");
+			func_param_types.push_back($1->getname());
 		}
  		;
 
-compound_statement : LCURL statements RCURL
+compound_statement : LCURL { stbl->enter_scope(); outlog << "New ScopeTable with id " << stbl->current_scope->get_unique_id() << " created" << endl; if(in_function) { for(size_t i=0; i<param_names.size(); i++) { if(!param_names[i].empty()) { symbol_info *si = new symbol_info(param_names[i], "variable"); si->set_data_type(param_types[i]); stbl->insert(si); } } param_types.clear(); param_names.clear(); in_function = false; } } statements RCURL
 			{ 
  		    	outlog<<"At line no: "<<lines<<" compound_statement : LCURL statements RCURL "<<endl<<endl;
-				outlog<<"{\n"+$3->getname()+"\n}"<<endl<<endl;
+				outlog<<"{\n"+$4->getname()+"\n}"<<endl<<endl;
 				
-				$$ = new symbol_info("{\n"+$3->getname()+"\n}","comp_stmnt");
+				$$ = new symbol_info("{\n"+$4->getname()+"\n}","comp_stmnt");
 				
                 // The compound statement is complete.
                 // Print the symbol table here and exit the scope
                 // Note that function parameters should be in the current scope
+                outlog << "ScopeTable with id " << stbl->current_scope->get_unique_id() << " removed" << endl;
+                stbl->exit_scope();
+                stbl->print_all_scopes(outlog);
  		    }
- 		    | LCURL RCURL
+ 		    | LCURL { stbl->enter_scope(); outlog << "New ScopeTable with id " << stbl->current_scope->get_unique_id() << " created" << endl; if(in_function) { for(size_t i=0; i<param_names.size(); i++) { if(!param_names[i].empty()) { symbol_info *si = new symbol_info(param_names[i], "variable"); si->set_data_type(param_types[i]); stbl->insert(si); } } param_types.clear(); param_names.clear(); in_function = false; } } RCURL
  		    { 
  		    	outlog<<"At line no: "<<lines<<" compound_statement : LCURL RCURL "<<endl<<endl;
 				outlog<<"{\n}"<<endl<<endl;
@@ -164,6 +215,9 @@ compound_statement : LCURL statements RCURL
 				
 				// The compound statement is complete.
                 // Print the symbol table here and exit the scope
+                outlog << "ScopeTable with id " << stbl->current_scope->get_unique_id() << " removed" << endl;
+                stbl->exit_scope();
+                stbl->print_all_scopes(outlog);
  		    }
  		    ;
  		    
@@ -175,6 +229,13 @@ var_declaration : type_specifier declaration_list SEMICOLON
 			$$ = new symbol_info($1->getname()+" "+$2->getname()+";","var_dec");
 			
 			// Insert necessary information about the variables in the symbol table
+			for(auto &p : var_list) {
+				symbol_info *si = new symbol_info(p.first, p.second == -1 ? "variable" : "array");
+				si->set_data_type(current_var_type);
+				if(p.second != -1) si->set_array_size(p.second);
+				stbl->insert(si);
+			}
+			var_list.clear();
 		 }
  		 ;
 
@@ -184,6 +245,7 @@ type_specifier : INT
 			outlog<<"int"<<endl<<endl;
 			
 			$$ = new symbol_info("int","type");
+			current_var_type = "int";
 	    }
  		| FLOAT
  		{
@@ -191,6 +253,7 @@ type_specifier : INT
 			outlog<<"float"<<endl<<endl;
 			
 			$$ = new symbol_info("float","type");
+			current_var_type = "float";
 	    }
  		| VOID
  		{
@@ -198,6 +261,7 @@ type_specifier : INT
 			outlog<<"void"<<endl<<endl;
 			
 			$$ = new symbol_info("void","type");
+			current_var_type = "void";
 	    }
  		;
 
@@ -207,6 +271,7 @@ declaration_list : declaration_list COMMA ID
  		  	outlog<<$1->getname()+","<<$3->getname()<<endl<<endl;
 
             // you may need to store the variable names to insert them in symbol table here or later
+			var_list.push_back({$3->getname(), -1});
 			
  		  }
  		  | declaration_list COMMA ID LTHIRD CONST_INT RTHIRD //array after some declaration
@@ -215,6 +280,7 @@ declaration_list : declaration_list COMMA ID
  		  	outlog<<$1->getname()+","<<$3->getname()<<"["<<$5->getname()<<"]"<<endl<<endl;
 
             // you may need to store the variable names to insert them in symbol table here or later
+			var_list.push_back({$3->getname(), stoi($5->getname())});
 			
  		  }
  		  |ID
@@ -223,6 +289,7 @@ declaration_list : declaration_list COMMA ID
 			outlog<<$1->getname()<<endl<<endl;
 
             // you may need to store the variable names to insert them in symbol table here or later
+			var_list.push_back({$1->getname(), -1});
 			
  		  }
  		  | ID LTHIRD CONST_INT RTHIRD //array
@@ -231,6 +298,7 @@ declaration_list : declaration_list COMMA ID
 			outlog<<$1->getname()<<"["<<$3->getname()<<"]"<<endl<<endl;
 
             // you may need to store the variable names to insert them in symbol table here or later
+			var_list.push_back({$1->getname(), stoi($3->getname())});
             
  		  }
  		  ;
