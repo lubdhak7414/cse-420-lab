@@ -30,13 +30,7 @@ public:
         outlog << "Scopetable with ID " + to_string(removed_scope_id) + " removed" << endl << endl;
     };
     bool insert(symbol_info* symbol){
-        if (current_scope->insert_in_scope(symbol)){
-            return true;
-        }
-        else{
-            cout << "Error: Symbol " << symbol->get_name() << " already exists in the current scope." << endl;
-            return false;
-        }
+        return current_scope->insert_in_scope(symbol);
     };
     bool remove(symbol_info* symbol){
         if (current_scope == NULL) {
@@ -56,14 +50,13 @@ public:
         scope_table *temp = current_scope;
         while (temp != NULL)
         {
-            symbol_info *found_symbol = temp->lookup_in_scope(symbol);
+            symbol_info *found_symbol = temp->lookup_in_scope(symbol->get_name());
             if (found_symbol != NULL)
             {
                 return found_symbol;
             }
             temp = temp->get_parent_scope();
         }
-        cout << "Error: Symbol " << symbol->get_name() << " not found in any scope." << endl;
         return NULL;
     };
     symbol_info* lookup(string name){
@@ -77,7 +70,6 @@ public:
             }
             temp = temp->get_parent_scope();
         }
-        cout << "Error: Symbol " << name << " not found in any scope." << endl;
         return NULL;
     };
     void print_current_scope(ofstream& outlog){ 
