@@ -36,7 +36,6 @@ public:
     int get_unique_id(){
         return unique_id;
     };
-    symbol_info *lookup_in_scope(symbol_info* symbol);
     bool insert_in_scope(symbol_info* symbol){
         int index = hash_function(symbol->get_name());
         for (auto it = table[index].begin(); it != table[index].end(); ++it)
