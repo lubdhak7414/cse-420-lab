@@ -56,7 +56,7 @@ public:
         scope_table *temp = current_scope;
         while (temp != NULL)
         {
-            symbol_info *found_symbol = temp->lookup_in_scope(symbol);
+            symbol_info *found_symbol = temp->lookup_in_scope(symbol->get_name());
             if (found_symbol != NULL)
             {
                 return found_symbol;
