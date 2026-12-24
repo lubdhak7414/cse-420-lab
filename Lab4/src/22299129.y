@@ -25,7 +25,6 @@ ofstream outlog, outerror, outcode;
 string varlist=""; //for variable declarartion list
 vector<string>paramlist; //for parameter list fot func dec and func def
 vector<string>paramname; //for func def	
-vector<string>arglist; //to store types of function argument
 
 int is_func = 0; //is compound statement in function definition
 
@@ -40,7 +39,6 @@ void yyerror(char *s)
 	varlist = "";
 	paramlist.clear();
 	paramname.clear();
-	arglist.clear();
 	is_func = 0;
 	ret_type = "";
 	func_name = "";
@@ -1112,6 +1110,8 @@ factor	: variable  // factor can be void
 	    $$->setvartype("error");
 	
 	    int flag = 0;
+	    ArgumentsNode* argsNode = dynamic_cast<ArgumentsNode*>($3->get_ast_node());
+	    vector<string> arglist = argsNode ? argsNode->arg_types : vector<string>();
 	
 	    // Type checking (existing code)
 	    if(symtbl->Lookup_in_table($1->getname())==NULL) //undeclared function
@@ -1163,19 +1163,14 @@ factor	: variable  // factor can be void
 	    FuncCallNode* funcCall = new FuncCallNode($1->getname(), $$->getvartype());
 	
 	    // Get arguments from the ArgumentsNode if it exists
-	    if ($3->get_ast_node()) {
-	        ArgumentsNode* argsNode = dynamic_cast<ArgumentsNode*>($3->get_ast_node());
-	        if (argsNode) {
-	            // Add each argument to the function call
-	            for (auto arg : argsNode->get_arguments()) {
-	                funcCall->add_argument(arg);
-	            }
+	    if (argsNode) {
+	        // Add each argument to the function call
+	        for (auto arg : argsNode->get_arguments()) {
+	            funcCall->add_argument(arg);
 	        }
 	    }
 	
 	    $$->set_ast_node(funcCall);
-	
-	    arglist.clear();
 	}
 	| LPAREN expression RPAREN
 	{
@@ -1218,13 +1213,9 @@ factor	: variable  // factor can be void
 		$$ = new symbol_info($1->getname()+"++","fctr");
 		$$->setvartype($1->getvartype());
 		
-		// Create AST nodes for increment
-		// For x++, equivalent to (x = x + 1)
+		// x++ updates x but evaluates to its old value
 		VarNode* varNode = (VarNode*)$1->get_ast_node();
-		ConstNode* oneNode = new ConstNode("1", "int");
-		BinaryOpNode* addNode = new BinaryOpNode("+", varNode, oneNode, $1->getvartype());
-		AssignNode* assignNode = new AssignNode(varNode, addNode, $1->getvartype());
-		$$->set_ast_node(assignNode);
+		$$->set_ast_node(new PostfixNode(varNode, "+", $1->getvartype()));
 	}
 	| variable DECOP
 	{
@@ -1234,13 +1225,9 @@ factor	: variable  // factor can be void
 		$$ = new symbol_info($1->getname()+"--","fctr");
 		$$->setvartype($1->getvartype());
 		
-		// Create AST nodes for decrement
-		// For x--, equivalent to (x = x - 1)
+		// x-- updates x but evaluates to its old value
 		VarNode* varNode = (VarNode*)$1->get_ast_node();
-		ConstNode* oneNode = new ConstNode("1", "int");
-		BinaryOpNode* subNode = new BinaryOpNode("-", varNode, oneNode, $1->getvartype());
-		AssignNode* assignNode = new AssignNode(varNode, subNode, $1->getvartype());
-		$$->set_ast_node(assignNode);
+		$$->set_ast_node(new PostfixNode(varNode, "-", $1->getvartype()));
 	}
 	;
 	
@@ -1284,7 +1271,7 @@ arguments : arguments COMMA logic_expression
                 }
                 
                 $$->set_ast_node(args);
-                arglist.push_back($3->getvartype());
+                args->arg_types.push_back($3->getvartype());
           }
           | logic_expression
           {
@@ -1300,7 +1287,7 @@ arguments : arguments COMMA logic_expression
                 }
                 
                 $$->set_ast_node(args);
-                arglist.push_back($1->getvartype());
+                args->arg_types.push_back($1->getvartype());
           }
           ;
  
