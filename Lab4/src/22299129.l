@@ -24,7 +24,7 @@ letter_	 [A-Za-z_]
 digit	 [0-9]
 id		 {letter_}({letter_}|{digit})*
 integers {digit}+
-floats	 {digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[-]?{digit}+)
+floats	 {digit}*(\.{digit}+)|{digit}*(\.{digit}+)?((E|e)[+-]?{digit}+)
 
 %%
 
