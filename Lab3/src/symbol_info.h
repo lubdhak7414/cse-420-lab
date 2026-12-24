@@ -23,6 +23,8 @@ public:
     {
         this->name = name;
         this->type = type;
+        no_of_parameters = 0;
+        array_size = 0;
     }
     string get_name()
     {

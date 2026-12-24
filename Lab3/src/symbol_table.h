@@ -21,7 +21,7 @@ public:
         outlog << "New ScopeTable with ID " + to_string(current_scope_id) + " created" << endl << endl;
     };
     void exit_scope(ofstream& outlog){
-        int removed_scope_id = current_scope_id;
+        int removed_scope_id = current_scope != NULL ? current_scope->get_unique_id() : 0;
         if (current_scope != NULL) {
             scope_table *temp = current_scope;
             current_scope = current_scope->get_parent_scope();

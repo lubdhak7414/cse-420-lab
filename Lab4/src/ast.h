@@ -183,7 +183,47 @@ public:
                 symbol_to_temp.erase(lhs->get_name());
             }
         }
-        return "";
+        return rhs_temp;
+    }
+};
+
+// Postfix ++ / -- node: updates the variable and yields its old value
+
+class PostfixNode : public ExprNode {
+private:
+    VarNode* var;
+    string op;
+
+public:
+    PostfixNode(VarNode* var, string op, string result_type)
+        : ExprNode(result_type), var(var), op(op) {}
+
+    ~PostfixNode() { delete var; }
+
+    string generate_code(ofstream& outcode, map<string, string>& symbol_to_temp,
+                         int& temp_count, int& label_count) const override {
+        string index_temp, old_temp;
+        if (var->has_index()) {
+            // evaluate the index once, then use it for both the load and the store
+            old_temp = "t" + to_string(temp_count++);
+            index_temp = var->generate_index_code(outcode, symbol_to_temp, temp_count, label_count);
+            outcode << old_temp << " = " << var->get_name() << "[" << index_temp << "]" << endl;
+        } else {
+            old_temp = var->generate_code(outcode, symbol_to_temp, temp_count, label_count);
+        }
+
+        string one_temp = "t" + to_string(temp_count++);
+        outcode << one_temp << " = 1" << endl;
+        string new_temp = "t" + to_string(temp_count++);
+        outcode << new_temp << " = " << old_temp << " " << op << " " << one_temp << endl;
+
+        if (var->has_index()) {
+            outcode << var->get_name() << "[" << index_temp << "] = " << new_temp << endl;
+        } else {
+            outcode << var->get_name() << " = " << new_temp << endl;
+            symbol_to_temp.erase(var->get_name());
+        }
+        return old_temp;
     }
 };
 
@@ -496,6 +536,8 @@ private:
     vector<ExprNode*> args;
 
 public:
+    vector<string> arg_types; // types of this call's arguments, for checking
+
     ~ArgumentsNode() {
         // Don't delete args here - they'll be transferred to FuncCallNode
     }

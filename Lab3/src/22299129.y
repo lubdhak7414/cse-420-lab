@@ -27,6 +27,7 @@ string current_func_name = "";
 void print_error(string msg)
 {
     outerr << msg << endl << endl;
+    outlog << msg << endl << endl;
     error_count++;
 }
 
@@ -143,12 +144,10 @@ parameter_list : parameter_list COMMA type_specifier ID
 			{
 				print_error("At line no: "+to_string(lines)+" Multiple declaration of variable "+$4->get_name()+" in parameter of "+current_func_name);
 			}
-			else
-			{
-				param_names.push_back($4->get_name());
-				param_types.push_back($3->get_name());
-				no__of_params++;
-			}
+			// still part of the signature, so callers are checked against all of them
+			param_names.push_back($4->get_name());
+			param_types.push_back($3->get_name());
+			no__of_params++;
 		}
 		| parameter_list COMMA type_specifier
 		{

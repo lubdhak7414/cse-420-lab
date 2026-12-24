@@ -4,6 +4,7 @@
 *.o
 a.exe
 a.out
+two_pass_compiler
 lex.yy.c
 y.tab.c
 y.tab.h
